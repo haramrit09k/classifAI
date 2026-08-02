@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
@@ -9,6 +10,12 @@ import re
 from datetime import datetime
 import sqlite3
 import os
+
+try:
+    from api.public_health import build_public_health
+except ModuleNotFoundError:
+    # Keep `python api/main.py` working alongside `uvicorn api.main:app`.
+    from public_health import build_public_health
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -86,7 +93,9 @@ async def home(request: Request):
 # API routes
 @app.get("/health")
 async def health_check():
-    return {"status": "healthy", "model_loaded": model is not None}
+    payload = build_public_health(model, vectorizer, globals().get("label_encoder"))
+    status_code = 200 if payload["status"] == "healthy" else 503
+    return JSONResponse(content=payload, status_code=status_code, headers={"Cache-Control": "no-store"})
 
 @app.post("/predict", response_model=ReviewResponse)
 async def predict_review(request: ReviewRequest):
