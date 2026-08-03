@@ -8,7 +8,7 @@ joblib>=1.1.0
 
 # Jupyter Notebooks
 jupyter>=1.0.0
-notebook>=6.4.0
+notebook>=7.6.1
 
 # FastAPI & Web
 fastapi>=0.68.0
