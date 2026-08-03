@@ -1,0 +1,10 @@
+# Production API only. Notebook and plotting tools remain in requirements.txt for local ML work.
+pandas>=2.3.3,<3
+# Model artifacts were trained with this version; avoid unsafe cross-version unpickling.
+scikit-learn==1.7.0
+joblib>=1.5.3,<2
+fastapi>=0.141.1,<1
+uvicorn[standard]>=0.39.0,<1
+pydantic>=2.13.4,<3
+jinja2>=3.1.6,<4
+python-multipart>=0.0.31,<1
