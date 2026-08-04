@@ -88,7 +88,11 @@ init_db()
 # Web interface route
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
-    return templates.TemplateResponse(\n        request=request,\n        name="index.html",\n        context={},\n    )
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={},
+    )
 
 # API routes
 @app.get("/health")
